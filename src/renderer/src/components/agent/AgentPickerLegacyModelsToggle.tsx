@@ -3,17 +3,15 @@ import { CommandItem } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 
-/** Row that expands the folded legacy models in place, above itself. */
+/** Row that expands the folded legacy models in place, above itself. Never disabled: it shows rows, it picks none. */
 export function AgentPickerLegacyModelsToggle({
   total,
   expanded,
-  disabled,
   selection,
   onToggle
 }: {
   total: number
   expanded: boolean
-  disabled?: boolean
   /** Match the neighbouring rows' highlight style. */
   selection?: 'default' | 'palette'
   onToggle: () => void
@@ -25,7 +23,6 @@ export function AgentPickerLegacyModelsToggle({
   return (
     <CommandItem
       value="__legacy__"
-      disabled={disabled}
       selection={selection}
       aria-expanded={expanded}
       onSelect={onToggle}

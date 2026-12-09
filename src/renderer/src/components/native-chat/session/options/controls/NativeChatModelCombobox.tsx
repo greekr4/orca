@@ -136,8 +136,8 @@ export function NativeChatModelCombobox({
         <CommandEmpty>
           {t('components.native-chat.composer.noModelsMatch', 'No models match your search.')}
         </CommandEmpty>
-        <NativeChatSessionOptionWriteGroup busy={busy}>
-          <CommandGroup>
+        <CommandGroup>
+          <NativeChatSessionOptionWriteGroup busy={busy}>
             {/* One keyed array, so a row moving between sections keeps its highlight. */}
             {[
               ...(cliUpdate
@@ -150,17 +150,17 @@ export function NativeChatModelCombobox({
                   ))
                 : []),
               ...listed.filter((choice) => !folded(choice)).map(renderChoice),
-              ...(legacyExpanded ? legacyChoices.map(renderChoice) : []),
-              <AgentPickerLegacyModelsToggle
-                key="legacy-toggle"
-                total={legacyChoices.length}
-                expanded={legacyExpanded}
-                selection="palette"
-                onToggle={toggleLegacy}
-              />
+              ...(legacyExpanded ? legacyChoices.map(renderChoice) : [])
             ]}
-          </CommandGroup>
-        </NativeChatSessionOptionWriteGroup>
+          </NativeChatSessionOptionWriteGroup>
+          {/* Outside the write group: expanding is not a write, and a busy group swallows clicks. */}
+          <AgentPickerLegacyModelsToggle
+            total={legacyChoices.length}
+            expanded={legacyExpanded}
+            selection="palette"
+            onToggle={toggleLegacy}
+          />
+        </CommandGroup>
       </CommandList>
     </Command>
   )

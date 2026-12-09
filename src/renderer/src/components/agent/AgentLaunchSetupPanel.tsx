@@ -339,7 +339,6 @@ export function AgentLaunchSetupPanel({
                         key="legacy-toggle"
                         total={modelRows.legacyCount}
                         expanded={legacyExpanded}
-                        disabled={disabled}
                         selection="palette"
                         onToggle={toggleLegacy}
                       />
